@@ -27,3 +27,27 @@ The university's public campus page describes the campus as 52 acres: [Campus ov
 - Authorized floor plans and interior survey data
 
 Until these are obtained, no campus boundary polygon or building footprint is drawn in the GIS view.
+
+## Official architectural master plan — newly discovered
+
+| Field | Value |
+|---|---|
+| Drawing | Galgotia University — Master Plan |
+| Drawing number | AWD-GU-MP-001 |
+| Revision | R0 |
+| Date | 05 January 2024 |
+| Consultant | ARCOP Associates Pvt. Ltd. |
+| Release status | FOR APPROVAL |
+| Nominal scale | 1:1200 |
+| Source | [University-hosted master-plan PDF](https://www.galgotiasuniversity.edu.in/public/uploads/media/kNaJmC3Ry3ULBqaHXSSAjUwstVia0ipt7TeVezqB.pdf) |
+
+This is the strongest campus-layout source currently located. It labels existing, proposed and future facilities separately. The drawing notes explicitly say dimensions are to be read and not scaled and require on-site verification. Therefore this repository stores its labels and provenance but does not yet assert georeferenced polygons or as-built status.
+
+### Plan labels captured
+
+- Existing-labelled: Engineering Block, Hostel Block H01, Dining Block, and an additional eastern Existing Block label.
+- Proposed-labelled: New Admin Block, Proposed Engineering Block, Proposed Girls Hostel, Medical School, Hospital, Sports Facility, Bleachers and Faculty Residence.
+- Future-labelled: Future Academic Block and Future Hostel Block.
+- Context: Off-street parking and a 2-acre plot demarcated for a hotel.
+
+See src/data/masterPlan.ts for the machine-readable register. Every item currently has geometryStatus: not-digitized.
