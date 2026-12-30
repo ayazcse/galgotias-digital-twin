@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "name": "galgotias_campus_reference",
+  "metadata": {
+    "schemaVersion": "1.0.0",
+    "crs": "OGC:CRS84",
+    "coordinateOrder": "longitude, latitude",
+    "accuracyClass": "C",
+    "limitations": [
+      "Contains one photo GPS reference point only.",
+      "Does not represent a surveyed campus centroid or boundary.",
+      "No campus perimeter, road, pathway, or building footprint is inferred."
+    ],
+    "source": {
+      "title": "University-hosted report PDF containing GPS Map Camera metadata",
+      "url": "https://www.galgotiasuniversity.edu.in/public/frontend/pdf/events/sdg1/low-income-student-support.pdf",
+      "coordinateAsPublished": [28.364398, 77.539712],
+      "publishedOrder": "latitude, longitude",
+      "retrievedFor": "Reference-point provenance",
+      "accessed": "2026-12-30"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "gu-photo-gps-reference-001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.539712, 28.364398]
+      },
+      "properties": {
+        "name": "University-hosted photo GPS reference",
+        "featureType": "reference_point",
+        "accuracyClass": "C",
+        "confidence": "reference-only",
+        "isCampusCentroid": false,
+        "isEntrance": false,
+        "isBoundary": false,
+        "isBuildingFootprint": false,
+        "sourceUrl": "https://www.galgotiasuniversity.edu.in/public/frontend/pdf/events/sdg1/low-income-student-support.pdf",
+        "notes": "Source metadata publishes latitude 28.364398, longitude 77.539712. GeoJSON stores longitude first as required by RFC 7946. Not a surveyed location."
+      }
+    }
+  ]
+}
