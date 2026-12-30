@@ -43,3 +43,16 @@ npm run build
 ```
 
 The production build runs the GeoJSON evidence check before TypeScript compilation and Vite bundling.
+
+
+## Conceptual 3D environment
+
+The 3D explorer now includes a procedural architectural blockout with facade glazing, roof volumes, a central plaza, circulation roads, landscape trees, pathway lighting, atmospheric sky and orbit controls. This is a **visual development environment**, not a surveyed reconstruction. Building positions, dimensions, labels, roads and landscaping are illustrative placeholders and must be replaced with verified GIS/CAD/survey inputs before accuracy claims or operational use.
+
+### Accuracy gates for the next reconstruction stage
+
+1. Import a verified campus perimeter polygon with source, date, CRS and positional accuracy.
+2. Import verified building footprints and assign persistent building IDs.
+3. Attach floor counts, elevations and floor plans only when supported by university records.
+4. Reconstruct facade geometry from measured dimensions, approved drawings and georeferenced imagery.
+5. Validate model alignment against independent control points before publishing an “accurate” status.
