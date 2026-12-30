@@ -16,7 +16,7 @@ const modules = [
 export default function App() {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
-  const [view, setView] = useState<'3d' | 'map' | 'plan'>('plan')
+  const [view, setView] = useState<'3d' | 'map' | 'plan'>('3d')
   const filtered = useMemo(() => facilities.filter(f => (f.name + f.category).toLowerCase().includes(query.toLowerCase())), [query])
   const active = facilities.find(f => f.id === selected)
 
@@ -43,7 +43,7 @@ export default function App() {
       <div className="viewport">
         <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS RECONSTRUCTION WORKSPACE</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button><button className={view === 'plan' ? 'view-active' : ''} onClick={() => setView('plan')}>MASTER PLAN</button></div></div>
         <div className="canvas-wrap">{view === '3d' ? <ReconstructionWorkspace onOpenMap={() => setView('map')} onOpenPlan={() => setView('plan')} /> : view === 'map' ? <CampusMap /> : <MasterPlanViewer />}</div>
-        <div className="viewport-foot"><span>{view === '3d' ? '3D BLOCKOUT: REPLACEMENT PENDING VERIFIED FOOTPRINTS' : view === 'map' ? 'MAP: OPENSTREETMAP · GPS REFERENCE POINT' : 'SOURCE: ARCOP MASTER PLAN · R0 · FOR APPROVAL'}</span><span>{view === '3d' ? 'NO BUILDING GEOMETRY CLAIMED AS VERIFIED' : view === 'map' ? 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED' : 'NOT AN AS-BUILT SURVEY · GEOREFERENCING PENDING'}</span></div>
+        <div className="viewport-foot"><span>{view === '3d' ? '3D: LIVE OPENSTREETMAP BUILDING FOOTPRINTS' : view === 'map' ? 'MAP: OPENSTREETMAP · GPS REFERENCE POINT' : 'SOURCE: ARCOP MASTER PLAN · R0 · FOR APPROVAL'}</span><span>{view === '3d' ? 'COMMUNITY-MAPPED GEOMETRY · HEIGHTS MAY BE ESTIMATED' : view === 'map' ? 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED' : 'NOT AN AS-BUILT SURVEY · GEOREFERENCING PENDING'}</span></div>
       </div>
     </section>
     <SimulationStudio />
