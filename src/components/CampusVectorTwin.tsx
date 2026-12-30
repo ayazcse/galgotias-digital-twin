@@ -28,7 +28,6 @@ export default function CampusVectorTwin() {
       maxPitch: 78,
       minZoom: 14,
       maxZoom: 21,
-      antialias: true,
       canvasContextAttributes: { antialias: true },
       attributionControl: { compact: true }
     })
