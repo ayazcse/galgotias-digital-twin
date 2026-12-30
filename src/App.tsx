@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Activity, Building2, Compass, Layers3, MapPinned, Search, ShieldCheck, Sparkles } from 'lucide-react'
 import CampusScene from './components/CampusScene'
 import CampusMap from './components/CampusMap'
+import MasterPlanViewer from './components/MasterPlanViewer'
 import SimulationStudio from './components/SimulationStudio'
 import { facilities } from './data/facilities'
 
@@ -15,7 +16,7 @@ const modules = [
 export default function App() {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
-  const [view, setView] = useState<'3d' | 'map'>('3d')
+  const [view, setView] = useState<'3d' | 'map' | 'plan'>('3d')
   const filtered = useMemo(() => facilities.filter(f => (f.name + f.category).toLowerCase().includes(query.toLowerCase())), [query])
   const active = facilities.find(f => f.id === selected)
 
@@ -40,9 +41,9 @@ export default function App() {
         {active && <div className="detail-panel"><div className="section-kicker">FACILITY NOTE</div><h3>{active.name}</h3><p>{active.description}</p><small>DATA CLASS: {active.confidence.toUpperCase()}</small></div>}
       </aside>
       <div className="viewport">
-        <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS SPATIAL VIEW</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button></div></div>
-        <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> CONCEPTUAL 3D CAMPUS</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : <CampusMap />}</div>
-        <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: CONCEPTUAL · NOT TO SCALE' : 'MAP: OPENSTREETMAP · GPS REFERENCE POINT'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING OFFICIAL PLAN' : 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED'}</span></div>
+        <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS SPATIAL VIEW</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button><button className={view === 'plan' ? 'view-active' : ''} onClick={() => setView('plan')}>MASTER PLAN</button></div></div>
+        <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> CONCEPTUAL 3D CAMPUS</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : view === 'map' ? <CampusMap /> : <MasterPlanViewer />}</div>
+        <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: CONCEPTUAL · NOT TO SCALE' : view === 'map' ? 'MAP: OPENSTREETMAP · GPS REFERENCE POINT' : 'SOURCE: ARCOP MASTER PLAN · R0 · FOR APPROVAL'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING CONTROL POINTS' : view === 'map' ? 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED' : 'NOT AN AS-BUILT SURVEY · GEOREFERENCING PENDING'}</span></div>
       </div>
     </section>
     <SimulationStudio />
