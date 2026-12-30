@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Activity, Building2, Compass, Layers3, MapPinned, Search, ShieldCheck, Sparkles } from 'lucide-react'
 import CampusScene from './components/CampusScene'
 import CampusMap from './components/CampusMap'
+import SimulationStudio from './components/SimulationStudio'
 import { facilities } from './data/facilities'
 
 const modules = [
@@ -44,6 +45,7 @@ export default function App() {
         <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: PLACEHOLDER' : 'MAP: OPENSTREETMAP · GPS REFERENCE POINT'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING OFFICIAL PLAN' : 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED'}</span></div>
       </div>
     </section>
+    <SimulationStudio />
     <footer><span>GALGOTIAS DIGITAL TWIN <span className="muted">· OPEN DEVELOPMENT</span></span><span>OSM © OPENSTREETMAP CONTRIBUTORS</span></footer>
   </main>
 }
