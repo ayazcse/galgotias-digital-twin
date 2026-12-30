@@ -1,6 +1,7 @@
 import { CircleMarker, MapContainer, Popup, ScaleControl, TileLayer } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { campusReference } from '../data/campusGeo'
+import { masterPlanSource } from '../data/masterPlan'
 
 export default function CampusMap() {
   const [lat, lon] = campusReference.coordinate
@@ -24,7 +25,7 @@ export default function CampusMap() {
       <b>GEOREFERENCE / EVIDENCE C</b>
       <strong>Galgotias University</strong><br />
       One GPS-tagged campus reference point from a university-hosted document. No campus perimeter or building polygons are asserted yet.<br />
-      <a href={campusReference.sourceUrl} target="_blank" rel="noreferrer">Open source document ↗</a>
+      <a href={campusReference.sourceUrl} target="_blank" rel="noreferrer">Open GPS source ↗</a><br /><a href={masterPlanSource.url} target="_blank" rel="noreferrer">Open official master plan ↗</a>
     </div>
   </div>
 }
