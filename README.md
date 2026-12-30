@@ -25,3 +25,21 @@ An official georeferenced campus/site plan, building footprints or CAD drawings,
 
 ## Attribution
 Map tiles are served by OpenStreetMap's standard tile service and must follow its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Map data © OpenStreetMap contributors. Do not bulk-download or prefetch tiles.
+
+
+## Simulation Studio
+
+The interactive scenario lab is available below the spatial workspace. It lets users vary synthetic occupancy, ambient temperature and mobility intensity, then observe illustrative energy, crowd, cooling and response-risk indicators. These outputs are **sandbox estimates**, not live university telemetry or engineering-grade predictions.
+
+## Spatial evidence validation
+
+The repository stores the current university-hosted GPS photo reference in `public/data/campus-reference.geojson`. The point is provenance-tagged and must not be treated as the campus centroid, entrance, boundary or building location. The validation script rejects unapproved geometry types so that guessed campus polygons are not silently introduced.
+
+Run:
+
+```bash
+npm run check:geo
+npm run build
+```
+
+The production build runs the GeoJSON evidence check before TypeScript compilation and Vite bundling.
