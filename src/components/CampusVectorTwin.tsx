@@ -38,22 +38,20 @@ export default function CampusVectorTwin() {
 
     map.on('load', () => {
       try {
-        map.addSource('openfreemap-campus', {
-          type: 'vector',
-          url: 'https://tiles.openfreemap.org/planet'
-        })
+        const styleSources = map.getStyle().sources
+        if (!styleSources.openmaptiles) throw new Error('OpenFreeMap vector source is missing from the Liberty style')
         const layers = map.getStyle().layers
         const labelLayer = layers.find(layer => layer.type === 'symbol' && layer.layout?.['text-field'])?.id
         map.addLayer({
           id: 'galgotias-3d-buildings',
-          source: 'openfreemap-campus',
+          source: 'openmaptiles',
           'source-layer': 'building',
           type: 'fill-extrusion',
           minzoom: 14,
-          filter: ['!=', ['get', 'hide_3d'], true],
+          filter: ['!', ['to-boolean', ['get', 'hide_3d']]],
           paint: {
             'fill-extrusion-color': [
-              'interpolate', ['linear'], ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
+              'interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8],
               0, '#31566a', 8, '#477b91', 20, '#78aabd', 55, '#35c8d2'
             ],
             'fill-extrusion-height': [
@@ -61,7 +59,7 @@ export default function CampusVectorTwin() {
               14, 0,
               15, ['coalesce', ['get', 'render_height'], ['get', 'height'], 8]
             ],
-            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
+            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
             'fill-extrusion-opacity': 0.94,
             'fill-extrusion-vertical-gradient': true
           }
