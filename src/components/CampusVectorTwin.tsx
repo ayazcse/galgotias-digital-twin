@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import maplibregl, { type Map as MapLibreMap } from 'maplibre-gl'
+import { Map as MapLibreMap, Marker, Popup, NavigationControl, ScaleControl, FullscreenControl, setWorkerUrl } from 'maplibre-gl'
 import mapWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
-maplibregl.setWorkerUrl(mapWorker)
+setWorkerUrl(mapWorker)
 
 const CAMPUS_CENTER: [number, number] = [77.54208, 28.36715]
 const GPS_REFERENCE: [number, number] = [77.539712, 28.364398]
@@ -18,7 +18,7 @@ export default function CampusVectorTwin() {
 
   useEffect(() => {
     if (!host.current) return
-    const map = new maplibregl.Map({
+    const map = new MapLibreMap({
       container: host.current,
       style: 'https://tiles.openfreemap.org/styles/liberty',
       center: CAMPUS_CENTER,
@@ -33,9 +33,9 @@ export default function CampusVectorTwin() {
       attributionControl: { compact: true }
     })
     mapRef.current = map
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
-    map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left')
-    map.addControl(new maplibregl.FullscreenControl(), 'top-right')
+    map.addControl(new NavigationControl({ visualizePitch: true }), 'top-right')
+    map.addControl(new ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left')
+    map.addControl(new FullscreenControl(), 'top-right')
 
     map.on('load', () => {
       try {
@@ -67,9 +67,9 @@ export default function CampusVectorTwin() {
             'fill-extrusion-vertical-gradient': true
           }
         }, labelLayer)
-        new maplibregl.Marker({ color: '#18dfe5', scale: 0.9 })
+        new Marker({ color: '#18dfe5', scale: 0.9 })
           .setLngLat(GPS_REFERENCE)
-          .setPopup(new maplibregl.Popup({ offset: 24 }).setHTML(
+          .setPopup(new Popup({ offset: 24 }).setHTML(
             '<strong>Galgotias University · GPS photo reference</strong><br/>28.364398° N, 77.539712° E<br/><small>University-hosted photo metadata. Reference point only — not a surveyed gate or campus boundary.</small>'
           ))
           .addTo(map)
