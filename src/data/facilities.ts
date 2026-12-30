@@ -8,7 +8,6 @@ export type Facility = {
 }
 
 const officialTour = 'https://www.youtube.com/watch?v=fEh3DX-u4ZI'
-const campusPage = 'https://www.galgotiasuniversity.edu.in/p/infrastructure/campus'
 const masterPlan = 'https://www.galgotiasuniversity.edu.in/public/uploads/media/kNaJmC3Ry3ULBqaHXSSAjUwstVia0ipt7TeVezqB.pdf'
 
 /**
