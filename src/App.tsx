@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Activity, Building2, Compass, Gauge, Layers3, MapPinned, Search, ShieldCheck, Sparkles, Zap, Leaf, Waves, Radio, ChevronRight } from 'lucide-react'
+import { Activity, Building2, Gauge, Layers3, MapPinned, Search, ShieldCheck, Sparkles, Zap, Leaf, Waves, Radio, ChevronRight } from 'lucide-react'
 import CampusMap from './components/CampusMap'
 import MasterPlanViewer from './components/MasterPlanViewer'
 import SimulationStudio from './components/SimulationStudio'
