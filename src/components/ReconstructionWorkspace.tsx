@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Html, OrbitControls, PerspectiveCamera } from '@react-three/drei'
 import * as THREE from 'three'
+import CampusMap from './CampusMap'
 
 type Element = { type: string; id: number; lat?: number; lon?: number; tags?: Record<string, string>; geometry?: { lat: number; lon: number }[] }
 type Building = { id: number; points: [number, number][]; height: number; label: string }
@@ -98,7 +99,7 @@ export default function ReconstructionWorkspace({onOpenMap,onOpenPlan}:{onOpenMa
   },[attempt])
   return <section className="reconstruction-workspace live-reconstruction">
     <div className="reconstruction-topline"><div><div className="reconstruction-kicker">GALGOTIAS UNIVERSITY · GEOSPATIAL 3D / LIVE OSM LAYER</div><h2>Campus terrain, buildings and circulation.</h2><p>Mapped building footprints, roads and tree points are placed using geographic coordinates. Untagged building heights use an approximate 9 m extrusion. This is a developing community-data model, not a certified as-built survey.</p></div><div className="reconstruction-status">{status}</div></div>
-    <div className="live-3d-canvas"><Canvas shadows dpr={[1,1.7]}><Scene data={data}/></Canvas><div className="live-3d-count">{data.buildings.length} BUILDINGS · {data.roads.length} ROADS · {data.trees.length} TREES</div><div className="live-3d-controls">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-CLICK TO PAN</div></div>
+    <div className="live-3d-canvas">{error ? <div className="live-map-fallback"><CampusMap/><div className="live-map-fallback-note"><b>3D BUILDING DATA TEMPORARILY UNAVAILABLE</b><span>Showing the verified campus GPS reference and live map tiles instead of an empty canvas.</span></div></div> : <Canvas shadows dpr={[1,1.7]}><Scene data={data}/></Canvas>}<div className="live-3d-count">{error ? "MAP FALLBACK · 1 GPS REFERENCE" : data.buildings.length+" BUILDINGS · "+data.roads.length+" ROADS · "+data.trees.length+" TREES"}</div><div className="live-3d-controls">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-CLICK TO PAN</div></div>
     <div className="reconstruction-bottom"><span>DATA: © OPENSTREETMAP CONTRIBUTORS · LIVE QUERY</span><span>NO UNVERIFIED BUILDING FOOTPRINTS FABRICATED</span></div>
     {error&&<div className="reconstruction-error">{error}. Public map servers may throttle requests.</div>}
     <div className="reconstruction-actions"><button onClick={()=>setAttempt(v=>v+1)}>RETRY MAP DATA</button><button onClick={onOpenMap}>OPEN CAMPUS GIS</button><button onClick={onOpenPlan}>OPEN OFFICIAL MASTER PLAN</button></div>
