@@ -56,3 +56,7 @@ The 3D explorer now includes a procedural architectural blockout with facade gla
 3. Attach floor counts, elevations and floor plans only when supported by university records.
 4. Reconstruct facade geometry from measured dimensions, approved drawings and georeferenced imagery.
 5. Validate model alignment against independent control points before publishing an “accurate” status.
+
+## Official master-plan reference
+
+The interface includes a Master Plan view embedding the university-hosted ARCOP drawing AWD-GU-MP-001 (R0, 05 January 2024). The drawing is marked FOR APPROVAL; it is a planning reference, not an as-built survey. Existing-labelled, proposed, future and context items are registered separately in src/data/masterPlan.ts. Their GIS geometries remain explicitly not digitized pending georeferencing and field verification.
