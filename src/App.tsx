@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react'
 import { Activity, Building2, Compass, Layers3, MapPinned, Search, ShieldCheck, Sparkles } from 'lucide-react'
-import CampusScene from './components/CampusScene'
 import CampusMap from './components/CampusMap'
 import MasterPlanViewer from './components/MasterPlanViewer'
 import SimulationStudio from './components/SimulationStudio'
+import ReconstructionWorkspace from './components/ReconstructionWorkspace'
 import { facilities } from './data/facilities'
 
 const modules = [
-  { icon: Layers3, title: '3D Explorer', detail: 'Orbit · zoom · inspect', status: 'ACTIVE' },
+  { icon: Layers3, title: '3D Reconstruction', detail: 'Georeferenced buildings · in progress', status: 'BUILDING' },
   { icon: MapPinned, title: 'Campus GIS', detail: 'GPS evidence · map context', status: 'ACTIVE' },
   { icon: Activity, title: 'Simulation Studio', detail: 'Flow · energy · climate', status: 'PLANNED' },
   { icon: ShieldCheck, title: 'Safety & Response', detail: 'Scenario planning', status: 'PLANNED' },
@@ -42,7 +42,7 @@ export default function App() {
       </aside>
       <div className="viewport">
         <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS RECONSTRUCTION WORKSPACE</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button><button className={view === 'plan' ? 'view-active' : ''} onClick={() => setView('plan')}>MASTER PLAN</button></div></div>
-        <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> CONCEPTUAL 3D CAMPUS</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : view === 'map' ? <CampusMap /> : <MasterPlanViewer />}</div>
+        <div className="canvas-wrap">{view === '3d' ? <ReconstructionWorkspace onOpenMap={() => setView('map')} onOpenPlan={() => setView('plan')} /> : view === 'map' ? <CampusMap /> : <MasterPlanViewer />}</div>
         <div className="viewport-foot"><span>{view === '3d' ? '3D BLOCKOUT: REPLACEMENT PENDING VERIFIED FOOTPRINTS' : view === 'map' ? 'MAP: OPENSTREETMAP · GPS REFERENCE POINT' : 'SOURCE: ARCOP MASTER PLAN · R0 · FOR APPROVAL'}</span><span>{view === '3d' ? 'NO BUILDING GEOMETRY CLAIMED AS VERIFIED' : view === 'map' ? 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED' : 'NOT AN AS-BUILT SURVEY · GEOREFERENCING PENDING'}</span></div>
       </div>
     </section>
