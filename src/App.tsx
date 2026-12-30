@@ -16,7 +16,7 @@ const modules = [
 export default function App() {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
-  const [view, setView] = useState<'3d' | 'map' | 'plan'>('3d')
+  const [view, setView] = useState<'3d' | 'map' | 'plan'>('plan')
   const filtered = useMemo(() => facilities.filter(f => (f.name + f.category).toLowerCase().includes(query.toLowerCase())), [query])
   const active = facilities.find(f => f.id === selected)
 
@@ -38,12 +38,12 @@ export default function App() {
         <div className="section-kicker">CAMPUS DIRECTORY <span>{filtered.length.toString().padStart(2, '0')}</span></div>
         <label className="search"><Search size={15} /><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Find a facility..." /></label>
         <div className="facility-list">{filtered.map(f => <button key={f.id} className={selected === f.id ? 'facility selected' : 'facility'} onClick={() => setSelected(f.id)}><span className="facility-dot" /><span><b>{f.name}</b><small>{f.category}</small></span><span className="chevron">↗</span></button>)}</div>
-        {active && <div className="detail-panel"><div className="section-kicker">FACILITY NOTE</div><h3>{active.name}</h3><p>{active.description}</p><small>DATA CLASS: {active.confidence.toUpperCase()}</small></div>}
+        {active && <div className="detail-panel"><div className="section-kicker">FACILITY NOTE</div><h3>{active.name}</h3><p>{active.description}</p><small>DATA CLASS: {active.confidence.toUpperCase()}</small><p><a href={active.source} target="_blank" rel="noreferrer">OPEN SOURCE REFERENCE ↗</a></p></div>}
       </aside>
       <div className="viewport">
-        <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS SPATIAL VIEW</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button><button className={view === 'plan' ? 'view-active' : ''} onClick={() => setView('plan')}>MASTER PLAN</button></div></div>
+        <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS RECONSTRUCTION WORKSPACE</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button><button className={view === 'plan' ? 'view-active' : ''} onClick={() => setView('plan')}>MASTER PLAN</button></div></div>
         <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> CONCEPTUAL 3D CAMPUS</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : view === 'map' ? <CampusMap /> : <MasterPlanViewer />}</div>
-        <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: CONCEPTUAL · NOT TO SCALE' : view === 'map' ? 'MAP: OPENSTREETMAP · GPS REFERENCE POINT' : 'SOURCE: ARCOP MASTER PLAN · R0 · FOR APPROVAL'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING CONTROL POINTS' : view === 'map' ? 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED' : 'NOT AN AS-BUILT SURVEY · GEOREFERENCING PENDING'}</span></div>
+        <div className="viewport-foot"><span>{view === '3d' ? '3D BLOCKOUT: REPLACEMENT PENDING VERIFIED FOOTPRINTS' : view === 'map' ? 'MAP: OPENSTREETMAP · GPS REFERENCE POINT' : 'SOURCE: ARCOP MASTER PLAN · R0 · FOR APPROVAL'}</span><span>{view === '3d' ? 'NO BUILDING GEOMETRY CLAIMED AS VERIFIED' : view === 'map' ? 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED' : 'NOT AN AS-BUILT SURVEY · GEOREFERENCING PENDING'}</span></div>
       </div>
     </section>
     <SimulationStudio />
