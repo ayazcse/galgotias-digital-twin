@@ -41,3 +41,12 @@
 .live-reconstruction .reconstruction-actions{padding:10px 14px;margin:0}
 .live-reconstruction .reconstruction-caveat{margin:0 14px 14px;max-width:none}
 @media(max-width:650px){.reconstruction-topline,.reconstruction-bottom{flex-direction:column}.reconstruction-status{max-width:none}.live-3d-canvas{height:440px}}
+
+
+/* High-clarity architectural 3D viewport */
+.live-3d-canvas{background:linear-gradient(180deg,#9bb9c8 0%,#c3d1d0 58%,#8d9f91 100%)}
+.live-3d-canvas canvas{outline:0}
+.scene-empty-label{font:10px 'DM Mono';letter-spacing:1px;color:#18323a;background:#e8f1eddd;border:1px solid #66837e;padding:12px 16px;white-space:nowrap}
+.live-3d-count,.live-3d-controls{background:rgba(10,25,31,.82);backdrop-filter:blur(8px)}
+.reconstruction-status{line-height:1.5}
+@media(max-width:650px){.live-3d-controls{left:12px;right:auto;bottom:44px}}
