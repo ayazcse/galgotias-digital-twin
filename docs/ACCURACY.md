@@ -18,3 +18,7 @@ The project must distinguish a real-world fact from an estimate or a visual plac
 
 ## Current baseline
 The university public campus information describes a 52-acre campus in Greater Noida. This repository does not yet contain a validated boundary or building-footprint dataset. The current 3D scene is a UI prototype only.
+
+## Architectural master-plan handling
+
+A university-hosted ARCOP master-plan drawing (AWD-GU-MP-001, R0, dated 05 January 2024) has been located. Its release status is FOR APPROVAL, so it is not treated as an as-built survey. Labels are classified as existing-labelled, proposed, future or context. The drawing notes say dimensions are to be read rather than scaled and require site verification. No GIS polygon is created from visual tracing alone. Georeferencing requires multiple independently verified control points and a documented transformation residual.
