@@ -11,7 +11,11 @@ export const masterPlanSource = {
   nominalScale: '1:1200',
   url: 'https://www.galgotiasuniversity.edu.in/public/uploads/media/kNaJmC3Ry3ULBqaHXSSAjUwstVia0ipt7TeVezqB.pdf',
   evidenceClass: 'A — university-hosted architectural planning drawing',
-  additionalSources: {\n    facadeTenderPortal: 'https://www.galgotiasuniversity.edu.in/p/facade-tender',\n    floorDrawingIndex: 'https://www.galgotiasuniversity.edu.in/p/Link-for-Tender-Drawings'\n  },\n  limitations: [
+  additionalSources: {
+    facadeTenderPortal: 'https://www.galgotiasuniversity.edu.in/p/facade-tender',
+    floorDrawingIndex: 'https://www.galgotiasuniversity.edu.in/p/Link-for-Tender-Drawings'
+  },
+  limitations: [
     'Approval-stage master plan, not proof of current as-built conditions.',
     'Existing, proposed and future labels must remain separate.',
     'The drawing says dimensions are to be read, not scaled, and requires site verification.',
