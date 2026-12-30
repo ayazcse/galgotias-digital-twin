@@ -51,3 +51,11 @@ This is the strongest campus-layout source currently located. It labels existing
 - Context: Off-street parking and a 2-acre plot demarcated for a hotel.
 
 See src/data/masterPlan.ts for the machine-readable register. Every item currently has geometryStatus: not-digitized.
+
+## Additional public architectural evidence discovered
+
+- [University façade tender portal](https://www.galgotiasuniversity.edu.in/p/facade-tender) links to facade tender drawings for the New Admin & Engineering Block. This is the preferred public source to investigate visible façade design; drawings must be checked for revision, release status and permitted reuse before modelling.
+- [University tender drawing index](https://www.galgotiasuniversity.edu.in/p/Link-for-Tender-Drawings) lists floor-level reflected-ceiling-plan PDFs for the Engineering & Admin building. These are services/ceiling coordination drawings, not a substitute for architectural floor plans, and detailed building services are intentionally not reproduced in this project.
+- A November 2024 report describes inauguration of a newly constructed Administrative & Engineering Block. This is secondary corroboration that the New Admin Block label should not remain classified as merely proposed. The feature is now tagged built-confirmed, while its footprint and dimensions remain undigitized pending source drawing extraction and verification.
+
+Public links do not automatically establish that every drawing is current, as-built, or licensed for redistribution. The project links to source portals and records provenance rather than copying restricted technical plans.
