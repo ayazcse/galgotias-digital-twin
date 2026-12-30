@@ -41,8 +41,8 @@ export default function App() {
       </aside>
       <div className="viewport">
         <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS SPATIAL VIEW</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button></div></div>
-        <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> INTERACTIVE SCHEMATIC</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : <CampusMap />}</div>
-        <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: PLACEHOLDER' : 'MAP: OPENSTREETMAP · GPS REFERENCE POINT'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING OFFICIAL PLAN' : 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED'}</span></div>
+        <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> CONCEPTUAL 3D CAMPUS</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : <CampusMap />}</div>
+        <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: CONCEPTUAL · NOT TO SCALE' : 'MAP: OPENSTREETMAP · GPS REFERENCE POINT'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING OFFICIAL PLAN' : 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED'}</span></div>
       </div>
     </section>
     <SimulationStudio />
