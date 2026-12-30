@@ -2,7 +2,7 @@ type Props = { onOpenMap: () => void; onOpenPlan: () => void }
 
 export default function ReconstructionWorkspace({ onOpenMap, onOpenPlan }: Props) {
   return <section className="reconstruction-workspace">
-    <div className="reconstruction-kicker">GALGTOTIAS UNIVERSITY · DIGITAL TWIN / BUILD PHASE 01</div>
+    <div className="reconstruction-kicker">GALGOTIAS UNIVERSITY · DIGITAL TWIN / BUILD PHASE 01</div>
     <h2>Reconstruct the real campus.<br /><span style={{ color: '#83d8cd' }}>Not a collection of guessed boxes.</span></h2>
     <p>The previous four-building scene was a generic prototype and did not represent Galgotias University. It has been removed from the explorer. The 3D model will be generated only from georeferenced building footprints, verified dimensions and photographic/architectural references.</p>
     <div className="reconstruction-grid">
