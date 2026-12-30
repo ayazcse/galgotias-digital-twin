@@ -8,3 +8,6 @@
 
 /* Scene overlay clarity */
 .scene-label{background:rgba(7,17,30,.72);border:1px solid #45616a;padding:8px 10px}.scene-help{background:rgba(7,17,30,.72);border:1px solid #45616a;padding:8px 10px}
+
+/* Evidence-backed master plan viewer */
+.master-plan-viewer{height:100%;min-height:520px;display:flex;flex-direction:column;background:#0a1722}.master-plan-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 15px;border-bottom:1px solid #2a414e}.master-plan-toolbar>div{display:grid;gap:4px}.master-plan-toolbar b{font:9px 'DM Mono';letter-spacing:1px;color:#8de3d5}.master-plan-toolbar span{font-size:10px;color:#91a7b4}.master-plan-toolbar a{font:9px 'DM Mono';color:#8de3d5;text-decoration:none;border:1px solid #41616a;padding:8px 10px;white-space:nowrap}.master-plan-viewer iframe{width:100%;flex:1;min-height:440px;border:0;background:#fff}.master-plan-note{padding:11px 14px;border-top:1px solid #2a414e;color:#91a7b4;font-size:9px;line-height:1.65}.master-plan-note strong{color:#e3bd7a;font:9px 'DM Mono'}@media(max-width:600px){.master-plan-toolbar{align-items:flex-start;flex-direction:column}.master-plan-viewer iframe{min-height:400px}}
