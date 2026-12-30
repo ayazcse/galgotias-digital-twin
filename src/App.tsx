@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Activity, Building2, Compass, Layers3, MapPinned, Search, ShieldCheck, Sparkles } from 'lucide-react'
 import CampusScene from './components/CampusScene'
+import CampusMap from './components/CampusMap'
 import { facilities } from './data/facilities'
 
 const modules = [
   { icon: Layers3, title: '3D Explorer', detail: 'Orbit · zoom · inspect', status: 'ACTIVE' },
-  { icon: MapPinned, title: 'Geo Intelligence', detail: 'Verified GIS layers', status: 'PLANNED' },
+  { icon: MapPinned, title: 'Campus GIS', detail: 'GPS evidence · map context', status: 'ACTIVE' },
   { icon: Activity, title: 'Simulation Studio', detail: 'Flow · energy · climate', status: 'PLANNED' },
   { icon: ShieldCheck, title: 'Safety & Response', detail: 'Scenario planning', status: 'PLANNED' },
 ]
@@ -13,18 +14,19 @@ const modules = [
 export default function App() {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
+  const [view, setView] = useState<'3d' | 'map'>('3d')
   const filtered = useMemo(() => facilities.filter(f => (f.name + f.category).toLowerCase().includes(query.toLowerCase())), [query])
   const active = facilities.find(f => f.id === selected)
 
   return <main className="shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark">G</span><span>GALGOTIAS <i>/ DIGITAL TWIN</i></span></a>
-      <div className="top-meta"><span className="live-dot" /> FOUNDATION BUILD <span className="top-divider" /> GREATER NOIDA, IN</div>
+      <div className="top-meta"><span className="live-dot" /> GIS FOUNDATION <span className="top-divider" /> GREATER NOIDA, IN</div>
       <button className="share-button" onClick={() => navigator.clipboard?.writeText(window.location.href)}>Copy URL</button>
     </header>
     <section className="hero">
-      <div><div className="eyebrow"><Sparkles size={13} /> CAMPUS INTELLIGENCE PLATFORM</div><h1>Explore the campus.<br /><em>Understand every layer.</em></h1><p className="hero-copy">An accuracy-first digital twin initiative — from verified campus geography to interactive 3D and intelligent simulations.</p></div>
-      <div className="hero-stat"><span>01</span><small>FOUNDATION<br />PHASE</small></div>
+      <div><div className="eyebrow"><Sparkles size={13} /> CAMPUS INTELLIGENCE PLATFORM</div><h1>Explore the campus.<br /><em>Understand every layer.</em></h1><p className="hero-copy">A geospatially grounded campus twin — building evidence first, simulation intelligence next.</p></div>
+      <div className="hero-stat"><span>02</span><small>GEO<br />FOUNDATION</small></div>
     </section>
     <section className="workspace">
       <aside className="sidebar">
@@ -37,11 +39,11 @@ export default function App() {
         {active && <div className="detail-panel"><div className="section-kicker">FACILITY NOTE</div><h3>{active.name}</h3><p>{active.description}</p><small>DATA CLASS: {active.confidence.toUpperCase()}</small></div>}
       </aside>
       <div className="viewport">
-        <div className="viewport-head"><div><Compass size={15} /><span>3D CAMPUS VIEWPORT</span></div><span className="view-tag">SCHEMATIC / NOT TO SCALE</span></div>
-        <div className="canvas-wrap"><CampusScene /><div className="scene-label"><Building2 size={13} /> INTERACTIVE SCHEMATIC</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></div>
-        <div className="viewport-foot"><span>GEOMETRY: PLACEHOLDER</span><span>SPATIAL VALIDATION: PENDING OFFICIAL PLAN</span></div>
+        <div className="viewport-head"><div><Compass size={15} /><span>CAMPUS SPATIAL VIEW</span></div><div className="view-switch"><button className={view === '3d' ? 'view-active' : ''} onClick={() => setView('3d')}>3D</button><button className={view === 'map' ? 'view-active' : ''} onClick={() => setView('map')}>GIS MAP</button></div></div>
+        <div className="canvas-wrap">{view === '3d' ? <><CampusScene /><div className="scene-label"><Building2 size={13} /> INTERACTIVE SCHEMATIC</div><div className="scene-help">DRAG TO ORBIT · SCROLL TO ZOOM</div></> : <CampusMap />}</div>
+        <div className="viewport-foot"><span>{view === '3d' ? 'GEOMETRY: PLACEHOLDER' : 'MAP: OPENSTREETMAP · GPS REFERENCE POINT'}</span><span>{view === '3d' ? 'SPATIAL VALIDATION: PENDING OFFICIAL PLAN' : 'BOUNDARY & FOOTPRINTS: NOT YET VERIFIED'}</span></div>
       </div>
     </section>
-    <footer><span>GALGOTIAS DIGITAL TWIN <span className="muted">· OPEN DEVELOPMENT</span></span><span>BUILT WITH AN ACCURACY-FIRST POLICY</span></footer>
+    <footer><span>GALGOTIAS DIGITAL TWIN <span className="muted">· OPEN DEVELOPMENT</span></span><span>OSM © OPENSTREETMAP CONTRIBUTORS</span></footer>
   </main>
 }
