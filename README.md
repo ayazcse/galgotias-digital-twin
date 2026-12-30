@@ -2,21 +2,14 @@
 
 A zero-budget, accuracy-first 3D digital twin initiative for Galgotias University, Greater Noida.
 
-> **Current status:** foundation scaffold. The 3D campus geometry is illustrative and is NOT a surveyed or verified reconstruction. Building footprints, positions, heights and interiors will only be promoted to verified status when supported by official plans, reliable geospatial data or measurements.
+> **Current status:** interactive 3D schematic + OpenStreetMap GIS context. The 3D campus geometry is illustrative and is NOT a surveyed reconstruction. The GIS view currently contains one GPS reference point sourced from a university-hosted document; it does not claim to show the campus boundary or exact building footprints.
 
-## Goals
-- Geospatial campus context and verified points of interest
-- Interactive 3D exploration with aerial/orbit navigation
-- Facility directory and building information
-- Future simulation modules: pedestrian flow, traffic/parking, energy, environment and emergency planning
-- Browser-first delivery, with a later Windows desktop build
-
-## Stack
+## Current foundation
 - React + TypeScript + Vite
-- React Three Fiber + Three.js + Drei
-- Tailwind-free CSS design system (keeps the initial setup lightweight)
-- Planned GIS pipeline: QGIS + GeoJSON; PostGIS/FastAPI when a backend is justified
-- Planned desktop client: Godot 4
+- React Three Fiber / Three.js 3D schematic viewport
+- Leaflet + OpenStreetMap campus map context
+- Searchable public-reference facility directory
+- Evidence register and accuracy policy
 
 ## Run locally
 ```bash
@@ -25,10 +18,10 @@ npm run dev
 ```
 
 ## Accuracy policy
-See [docs/ACCURACY.md](docs/ACCURACY.md). Every spatial feature must carry a source and an accuracy class. Simulated operational values must be labelled as simulated; never present them as live university data.
+See [docs/ACCURACY.md](docs/ACCURACY.md) and [docs/GIS_DATA_REGISTER.md](docs/GIS_DATA_REGISTER.md). Every spatial feature must carry provenance and an accuracy class. Simulated operational values must be labelled as simulated.
 
-## Data needed for a high-fidelity model
-Official campus/site plan, building footprints or CAD drawings, building dimensions/heights, floor plans where authorized, verified photo references and permission for any restricted material.
+## Next required inputs
+An official georeferenced campus/site plan, building footprints or CAD drawings, dimensions/heights, authorized floor plans and verified photo references. Do not publish restricted campus security or infrastructure details.
 
 ## Attribution
-OpenStreetMap data, if used, must be attributed to OpenStreetMap contributors and used in accordance with the applicable OSM tile/data policies. Do not scrape public map tiles.
+Map tiles are served by OpenStreetMap's standard tile service and must follow its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Map data © OpenStreetMap contributors. Do not bulk-download or prefetch tiles.
